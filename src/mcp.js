@@ -7,10 +7,11 @@ import { pathToFileURL } from 'node:url'
 import { createAssetService } from './asset-service.js'
 import { assetTools, executeAssetTool } from './asset-tools.js'
 import { skillUrl } from './skill.js'
+import manifest from '../package.json' with { type: 'json' }
 
 export function createAssetMcpServer(service) {
   const owner = Symbol('mcp-session')
-  const server = new Server({ name: 'dsh-models', version: '0.1.4' }, { capabilities: { tools: {}, resources: {} } })
+  const server = new Server({ name: manifest.name, version: manifest.version }, { capabilities: { tools: {}, resources: {} } })
   server.setRequestHandler(ListToolsRequestSchema, async () => ({ tools: assetTools }))
   server.setRequestHandler(CallToolRequestSchema, async (request, extra) => {
     try {

@@ -51,3 +51,5 @@ The prebuilt package includes a standard stdio server.
 ```
 
 Use `assets_catalog`, `assets_search`, and `assets_get` to find and inspect assets. Use `assets_download` to save an original file, or `assets_use` to start a viewer task. Open the returned viewer URL and check `assets_status` for the first rendered frame. Use `assets_cancel` to stop a task.
+
+To test the native MCP integration, set `DSH_HOST_ROOT` to the host project directory with its DSH dependencies installed and run `npm test`. The host test covers search and disposal on DSH 0.3.0-rc.4.

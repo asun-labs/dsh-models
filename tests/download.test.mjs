@@ -82,6 +82,23 @@ test('客户端按当前主视图会话解析工作区，并在每次点击重�
   workspaces.phase = 'pending'; assert.throws(() => selectedWorkspaceId(ctx), /尚未读取完成/)
 })
 
+test('DSH 侧会话与子智能体复用所属工作区，父链不完整时不写入默认目录', () => {
+  const sessions = { phase: 'ready', byId: {
+    main: { id: 'main' },
+    side: { id: 'side', origin: 'side', parentId: 'main' },
+    child: { id: 'child', origin: 'subagent', parentId: 'side', retainedBy: { mainView: 1 } },
+  } }
+  const workspaces = { phase: 'ready', items: [{ workspaceId: 'project', sessionIds: ['main'] }] }
+  const ctx = { sessions: { list: { getSnapshot: () => sessions } }, workspaces: { list: { getSnapshot: () => workspaces } } }
+  assert.equal(selectedWorkspaceId(ctx), 'project')
+  sessions.byId.side.parentId = 'child'
+  assert.throws(() => selectedWorkspaceId(ctx), /尚未完成/)
+  sessions.byId.side.parentId = 'missing'
+  assert.throws(() => selectedWorkspaceId(ctx), /尚未完成/)
+  workspaces.internalItems = [{ workspaceId: 'own', sessionIds: ['child'] }]
+  assert.equal(selectedWorkspaceId(ctx), 'own')
+})
+
 test('GLB 下载保留归属和许可，不接收伪造模型或其他仓库 URL', async t => {
   const f = await fixture(t)
   const bytes = Buffer.alloc(20)

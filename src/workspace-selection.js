@@ -8,5 +8,17 @@ export function selectedWorkspaceId(ctx) {
     : Object.values(sessions.byId).find(session => (session.retainedBy?.mainView ?? 0) > 0)
   if (current && !active) throw new Error('工作区切换尚未完成，请稍后重试。')
   const entries = [...workspaces.items, ...(workspaces.internalItems ?? [])]
-  return active ? entries.find(workspace => workspace.sessionIds.includes(active.id))?.workspaceId : undefined
+  // DSH 0.3 的侧会话和子智能体可能只在父会话所属的工作区中展示。
+  const seen = new Set()
+  let session = active
+  while (session) {
+    const workspace = entries.find(item => item.sessionIds.includes(session.id))
+    if (workspace) return workspace.workspaceId
+    if (session.origin !== 'side' && session.origin !== 'subagent') return undefined
+    if (!session.parentId || seen.has(session.id) || !sessions.byId[session.parentId])
+      throw new Error('工作区切换尚未完成，请稍后重试。')
+    seen.add(session.id)
+    session = sessions.byId[session.parentId]
+  }
+  return undefined
 }

@@ -1,6 +1,6 @@
 {
   "name": "dsh-models",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "private": true,
   "type": "module",
   "description": "综合三维资产索引：家装、设备、装备与其他资源，保留来源、署名和逐项许可",
@@ -27,7 +27,8 @@
     "third-party"
   ],
   "engines": {
-    "node": "^22.19.0 || >=24.0.0"
+    "node": "^22.19.0 || >=24.0.0",
+    "dsh": ">=0.2.2-rc.3 <0.3.0 || 0.3.0-rc.4"
   },
   "scripts": {
     "build": "node scripts/build.mjs",

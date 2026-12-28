@@ -6,6 +6,7 @@ import { join, resolve } from 'node:path'
 import { Client } from '@modelcontextprotocol/sdk/client/index.js'
 import { StdioClientTransport } from '@modelcontextprotocol/sdk/client/stdio.js'
 import { InMemoryTransport } from '@modelcontextprotocol/sdk/inMemory.js'
+import manifest from '../package.json' with { type: 'json' }
 import { createAssetMcpServer } from '../src/mcp.js'
 import { createAssetService } from '../src/asset-service.js'
 
@@ -16,6 +17,7 @@ test('完整 MCP 可执行入口完成真实 stdio 握手、工具发现、索�
   const client = new Client({ name: 'dsh-models-test', version: '1.0' }, { capabilities: {} })
   t.after(async () => { await client.close(); await transport.close(); await rm(workspace, { recursive: true, force: true }) })
   await client.connect(transport)
+  assert.equal(client.getServerVersion().version, manifest.version)
   const tools = (await client.listTools()).tools
   assert.equal(tools.length, 7)
   const response = await client.callTool({ name: 'assets_search', arguments: { domain: 'devices', query: 'laptop' } })

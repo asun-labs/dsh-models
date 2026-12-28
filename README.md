@@ -75,7 +75,7 @@
 
 ## 开发、同步和打包
 
-Node `^22.19.0 || >=24.0.0`，Python 3；包版本 0.1.4，保持 private，不发布 npm。
+Node `^22.19.0 || >=24.0.0`，Python 3；包版本 0.1.5，保持 private，不发布 npm。
 
 ```powershell
 npm ci --ignore-scripts
@@ -90,13 +90,13 @@ npm run pack:release
 
 GitHub 同步脚本以固定 commit 读取 tree 和逐项 metadata/许可，生成 `src/github-catalog.json` 与 `third-party/github` 证据；失败保留旧索引。刷新来源版本应先审查资源许可和分类规则。运行时只读取本地索引，不爬全站；原始模型只在用户下载时取得。Three.js 作为构建依赖生成缩略图，并编入本地查看器；安装环境无需另外下载 Three.js。
 
-完整包为 `dist/dsh-models-0.1.4.tgz`，附 JSON 与 SHA-256。包含 Host、原生客户端、公开 client-api.cjs、bundle、缩略图与第三方许可；不含 src、构建脚本或开发依赖，安装不编译。未发布 GitHub Release 或新桌面安装器。
+完整包为 `dist/dsh-models-0.1.5.tgz`，附 JSON 与 SHA-256。包含 Host、原生客户端、公开 client-api.cjs、bundle、缩略图与第三方许可；不含 src、构建脚本或开发依赖，安装不编译。未发布 GitHub Release 或新桌面安装器。
 
 ## 接入
 
 原生 DSH 安装完整 tgz 后通过 bundle 加载 sidebar.panellist/main。原生 Loader 第二参为同步配置，`src/client.jsx` 只转发 ctx。宿主定制导航使用 `dsh-models/client-api` 的 apply(ctx, {registerPanel})，公开依赖经 inject 提供；Seal 只负责完整包解析、版本核对和右侧面板注册。
 
-源码：https://github.com/asun-labs/dsh-models 。原生 DSH 0.2.3-alpha.2、Seal 0.2.2-rc.3 为当前 Windows 验收环境；跨平台安装和运行结果应分别记录。
+源码：https://github.com/asun-labs/dsh-models 。设置环境变量 `DSH_HOST_ROOT` 指向安装了 DSH 依赖的宿主项目根目录后运行 `npm test`，可用宿主的原生工具注册表验证 MCP 搜索与卸载。已验证 DSH 0.3.0-rc.4。
 ## 内置 Three.js 查看器与智能体（0.1.4）
 
 每张可下载卡片新增“使用”。点击后右侧进入本地浏览器查看页面，显示真实下载字节、文件大小已知时的百分比；大小未知或解析中显示不定进度。GLTFLoader / VRMLLoader 解析出实际网格、材质资源完成并渲染首帧后才标记“已加载”。支持轨道旋转、滚轮缩放、右键平移与重置视角；远处辅助对象使主体过小时默认聚焦主体，可切换完整场景；返回列表保留筛选，取消会撤销本次任务；卸载会停止任务并关闭自己的本地服务，已下载文件保留。
